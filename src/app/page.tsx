@@ -22,21 +22,23 @@ export default function HomePage() {
           className="animate-slowZoom object-cover object-[50%_30%] opacity-80"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/35 to-ink/70" />
-        <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-ivory">
+        {/* Extra soft shade behind the text in the lower part of the image */}
+        <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/75 via-ink/35 to-transparent" aria-hidden />
+        <div className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-20 text-center text-ivory">
           <p className="eyebrow animate-fadeUp text-gold-light [animation-delay:200ms]">
             Autumn · Winter Collection
           </p>
-          <h1 className="mt-6 animate-fadeUp text-6xl font-light tracking-[0.12em] [animation-delay:400ms] sm:text-8xl lg:text-9xl">
+          <h1 className="mt-4 animate-fadeUp text-5xl font-light tracking-[0.12em] [animation-delay:400ms] sm:text-[76px] sm:leading-none lg:text-[100px]">
             DIK ATELIER
           </h1>
-          <p className="mt-6 animate-fadeUp font-serif text-xl italic text-ivory/85 [animation-delay:650ms] sm:text-2xl">
+          <p className="mt-4 animate-fadeUp font-serif text-xl italic text-ivory/85 [animation-delay:650ms] sm:text-2xl">
             Woven in tradition, styled for today.
           </p>
-          <Link href="#collections" className="btn-light mt-12 animate-fadeUp [animation-delay:900ms]">
+          <Link href="#collections" className="btn-light mt-8 animate-fadeUp [animation-delay:900ms]">
             Explore Collection
           </Link>
         </div>
-        <div className="absolute bottom-8 left-1/2 z-10 h-12 w-px -translate-x-1/2 bg-ivory/40" aria-hidden />
+        <div className="absolute bottom-6 left-1/2 z-10 h-8 w-px -translate-x-1/2 bg-ivory/40" aria-hidden />
       </section>
 
       {/* Collection tiles */}
