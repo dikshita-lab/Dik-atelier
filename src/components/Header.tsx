@@ -6,12 +6,26 @@ import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon } from "./Icons";
 
+// On wide screens the menu is split around the centred logo: "left" links sit
+// before it, "right" links sit before the wishlist and bag icons.
 const nav = [
-  { href: "/traditional", label: "Traditional" },
-  { href: "/western", label: "Western" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+  { href: "/traditional", label: "Traditional", side: "left" },
+  { href: "/western", label: "Western", side: "left" },
+  { href: "/about", label: "About", side: "right" },
+  { href: "/founder", label: "Meet the Founder", side: "left" },
+  { href: "/contact", label: "Contact", side: "right" },
+] as const;
+
+function DesktopLink({ href, label, active }: { href: string; label: string; active: boolean }) {
+  return (
+    <Link
+      href={href}
+      className={`link-underline whitespace-nowrap text-[11px] uppercase tracking-luxe ${active ? "after:scale-x-100" : ""}`}
+    >
+      {label}
+    </Link>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -58,17 +72,11 @@ export default function Header() {
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
             <nav className="hidden gap-9 xl:flex" aria-label="Main">
-              {nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`link-underline text-[11px] uppercase tracking-luxe ${
-                    pathname.startsWith(item.href) ? "after:scale-x-100" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {nav
+                .filter((item) => item.side === "left")
+                .map((item) => (
+                  <DesktopLink key={item.href} href={item.href} label={item.label} active={pathname.startsWith(item.href)} />
+                ))}
             </nav>
           </div>
 
@@ -77,6 +85,13 @@ export default function Header() {
           </Link>
 
           <div className="flex flex-1 items-center justify-end gap-1 sm:gap-3">
+            <nav className="mr-6 hidden gap-9 xl:flex" aria-label="More">
+              {nav
+                .filter((item) => item.side === "right")
+                .map((item) => (
+                  <DesktopLink key={item.href} href={item.href} label={item.label} active={pathname.startsWith(item.href)} />
+                ))}
+            </nav>
             <Link href="/wishlist" className="relative p-2" aria-label="Wishlist">
               <HeartIcon />
               {ready && wishlist.length > 0 && (
