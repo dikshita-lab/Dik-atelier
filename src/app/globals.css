@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal;
+  }
+  ::selection {
+    @apply bg-gold/30;
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-luxe text-gold-dark;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-[11px] uppercase tracking-luxe transition-all duration-500 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-ivory hover:bg-gold-dark;
+  }
+  .btn-outline {
+    @apply btn border border-ink text-ink hover:bg-ink hover:text-ivory;
+  }
+  .btn-light {
+    @apply btn border border-ivory/80 text-ivory hover:bg-ivory hover:text-ink;
+  }
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-[-2px] after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:scale-x-100;
+  }
+  .input-luxe {
+    @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-sm placeholder:text-stone-450 focus:border-gold focus:outline-none focus:ring-0;
+  }
+  .prose-luxe p {
+    @apply mb-5 leading-relaxed text-ink/75;
+  }
+  .prose-luxe h2 {
+    @apply mb-4 mt-10 text-2xl;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fade-in on scroll (see components/FadeIn.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
